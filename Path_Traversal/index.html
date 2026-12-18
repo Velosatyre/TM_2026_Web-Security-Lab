@@ -1,4 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>File explorer | Path traversal lab</title>
+    <style>
+        :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#17233b;background:#f2f5fb}
+        *{box-sizing:border-box}
+        body{min-height:100vh;margin:0;padding:28px;display:grid;place-items:center;background:radial-gradient(ellipse at 15% 15%,#dce8ff 0,transparent 42%),radial-gradient(ellipse at 90% 85%,#d8f3ec 0,transparent 38%),#f5f7fb}
+        main{width:min(100%,520px)}
+        .brand{display:flex;align-items:center;gap:10px;margin:0 0 20px 4px;color:#273b5d;font-size:14px;font-weight:750;letter-spacing:.04em}
+        .brand-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#315ee7;color:white;font-size:14px}
+        .tag{margin-left:auto;padding:6px 10px;border-radius:99px;background:#fff0d9;color:#94600b;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+        .card{padding:36px;border:1px solid #e6eaf2;border-radius:22px;background:#fff;box-shadow:0 24px 70px #26395c16}
+        .eyebrow{margin:0 0 10px;color:#5a6f98;font-size:12px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+        h1{margin:0;color:#17233b;font-size:30px;letter-spacing:-.04em}
+        .intro{margin:10px 0 26px;color:#67758d;line-height:1.6}
+        .file{display:flex;align-items:center;gap:14px;padding:17px;border:1px solid #e6eaf2;border-radius:14px;background:#fbfcfe}
+        .file-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e8efff;color:#315ee7;font-size:20px}
+        .file-copy{flex:1}
+        .file-name{display:block;color:#273b5d;font-size:14px;font-weight:700}
+        .file-meta{display:block;margin-top:4px;color:#78849a;font-size:12px}
+        .open{color:#315ee7;font-size:13px;font-weight:700;text-decoration:none}
+        .open:hover{text-decoration:underline}
+        .footnote{margin:22px 0 0;padding-top:18px;border-top:1px solid #edf0f5;color:#78849a;font-size:12px;line-height:1.6}
+        @media(max-width:480px){body{padding:18px}.card{padding:28px 22px}h1{font-size:27px}}
+    </style>
+</head>
 <body>
-    <h1>Path Traversal</h1>
-    <a href="login.html?filename=login.html">Login</a>
+    <main>
+        <div class="brand"><span class="brand-mark" aria-hidden="true">A</span> WEB SECURITY LAB <span class="tag">Path traversal</span></div>
+        <section class="card">
+            <p class="eyebrow">File access demonstration</p>
+            <h1>Project files</h1>
+            <p class="intro">Choose a sample file to continue through this path-handling lab.</p>
+            <div class="file">
+                <span class="file-icon" aria-hidden="true">▤</span>
+                <span class="file-copy"><span class="file-name">Login page</span><span class="file-meta">Sample HTML file</span></span>
+                <a class="open" href="login.html?filename=login.html">Open file <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="footnote">This lab demonstrates how a web server handles requested file paths.</p>
+        </section>
+    </main>
 </body>
+</html>
