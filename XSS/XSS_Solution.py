@@ -75,21 +75,19 @@ class WebServer(BaseHTTPRequestHandler):
             </style>
         </head>
         <body>
-            <header><div class="brand"><span class="brand-mark" aria-hidden="true">C</span> COMMUNITY BOARD <span class="tag">Protected XSS lab</span></div></header>
+            <header><div class="brand"><span class="brand-mark" aria-hidden="true">C</span> COMMUNITY BOARD <span class="tag">Protected XSS</span></div></header>
             <main>
                 <div class="layout">
                     <section class="panel feed">
                         <p class="eyebrow">The conversation</p>
-                        <h1>Community notes</h1>
-                        <p class="subtitle">Write a short message and preview how it appears on the board.</p>
+                        <h1>Community forum</h1>
                         <form method="get" action="/">
                             <label for="message">Write a post</label>
                             <div class="compose">
                                 <input type="text" id="message" name="message" placeholder="What's on your mind?">
-                                <button type="submit">Preview post</button>
+                                <button type="submit">Send post</button>
                             </div>
-                            <span class="hint">This demo previews one message for the current request; posts are not saved or shared.</span>
-                        </form>
+                            </form>
         """
 
         parsed = urllib.parse.urlparse(self.path)
@@ -102,29 +100,16 @@ class WebServer(BaseHTTPRequestHandler):
             escaped_message = html.escape(message)
             html_page += """
                         <article class="post">
-                            <div class="post-head"><span class="avatar" aria-hidden="true">G</span><div><span class="author">Guest contributor</span><span class="time">Current preview</span></div></div>
+                            <div class="post-head"><span class="avatar" aria-hidden="true">A</span><div><span class="author">Anonymous</span><span class="time">Latest message</span></div></div>
                             <p class="post-content">""" + escaped_message + """</p>
                         </article>
             """
 
         except:
-            html_page += '<div class="empty">Your post preview will appear here after you submit a message.</div>'
+            html_page += '<div class="empty">Your posted message will appear here after you submit it.</div>'
 
         self.send_response(200)
         self.end_headers()
-
-        html_page += """
-                    </section>
-                    <aside class="panel">
-                        <h2>About this lab</h2>
-                        <p class="aside-copy">This page demonstrates safe output handling: submitted text is encoded before it is returned in the page.</p>
-                        <p class="notice">The message preview is limited to this request. This demo does not store posts or provide multi-user chat.</p>
-                    </aside>
-                </div>
-            </main>
-        </body>
-        </html>
-        """
         self.wfile.write(html_page.encode())
 
 
