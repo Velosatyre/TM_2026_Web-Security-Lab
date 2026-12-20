@@ -63,7 +63,8 @@ Le serveur ne renvoie pas directement le résultat de la requête SQL, mais son 
 
 ### 4. Cross-site Scripting (XSS)
 
-
+Le site est design comme un forum. Il est possible de poster des messages et de lires les ancients messages.
+La vulnérabilité est que le serveur ne filtre pas les messages est les intègre directement à la page html.
 
 ---
 
