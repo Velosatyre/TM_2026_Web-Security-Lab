@@ -11,6 +11,7 @@ Le projet présente plusieurs exercices de sécurité web basés sur des vulnér
 - Path Traversal
 - Authentification
 - Injections SQL
+- Cross-site Scripting (XSS)
 
 ---
 
@@ -24,6 +25,7 @@ Le projet contient les exercices suivants :
 - `blind-sql-vuln`, `blind-sql-solution`
 - `password-sql-vuln`, `password-sql-solution`
 - `union-sql-vuln`, `union-sql-solution`
+- `xss-vuln`, `xss-solution`
 
 ---
 
@@ -58,6 +60,10 @@ Une injection SQL peut être utilisée pour modifier la structure d'une requête
 #### Blind SQL injection
 
 Le serveur ne renvoie pas directement le résultat de la requête SQL, mais son comportement ou ses réponses diffèrent selon le résultat. Cela permet de réaliser une attaque par tâtonnement.
+
+### 4. Cross-site Scripting (XSS)
+
+
 
 ---
 
@@ -149,6 +155,7 @@ docker compose down -v
 - `Authentification/` : Exercices liés à l'authentification et aux cookies
 - `Path_Traversal/` : Exercices de path traversal
 - `SQL_injections/` : Exercices sur les injections SQL
+- `XSS/` : Exercices de cross-site scripting (XSS)
 - `docker/` : Fichiers de configuration Docker et initialisation de la base de données
 - `docker-compose.yml` : Configuration des services applicatifs
 - `Dockerfile` : Image applicative Python

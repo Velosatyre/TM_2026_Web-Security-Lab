@@ -21,6 +21,9 @@ EXs = {
     
     "union-sql-vuln": "SQL_injections/Union_based/Union_Vuln.py",
     "union-sql-solution": "SQL_injections/Union_based/Union_Solution.py",
+
+    "xss-vuln": "XSS/XSS_Vuln.py",
+    "xss-solution": "XSS/XSS_Solution.py",
 }
 
 # Code généré par Copilot de VS code, le 9.9.2026
