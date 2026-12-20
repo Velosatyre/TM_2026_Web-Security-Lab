@@ -108,7 +108,7 @@ class WebServer(BaseHTTPRequestHandler):
                     self.send_response(200)
                     self.send_header("Content-type", "text/html")
                     # Gemini a ajouté, le 9.9.2026: HttpOnly, Secure, SameSite=Strict
-                    self.send_header("Set-Cookie", f"SSID={SSID} ; max-age=60 ; HttpOnly ; SameSite=Strict ; Secure")
+                    self.send_header("Set-Cookie", f"SSID={SSID} ; Max-Age=60 ; HttpOnly ; SameSite=Strict")
                     self.end_headers()
 
                     file = logged_in_page
